@@ -1,0 +1,154 @@
+[skin]
+name = "Orrery"
+author = "Seny UI"
+group = "Clock"
+about = "Hour, minute and second orbit the Seny star"
+width = 320
+height = 320
+fps = "show_seconds ? 30 : 1"
+
+[[option]]
+id = "ink"
+label = "Colour"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "second_color"
+label = "Seconds body"
+type = "color"
+default = "#7FB6E6"
+[[option]]
+id = "disc"
+label = "Disc"
+type = "color"
+default = "#0B121A99"
+[[option]]
+id = "font"
+label = "Font"
+type = "font"
+default = "Geist Mono"
+[[option]]
+id = "tail"
+label = "Tail length"
+type = "number"
+default = 90
+min = 0
+max = 240
+step = 5
+unit = "°"
+[[option]]
+id = "show_seconds"
+label = "Seconds orbit"
+type = "toggle"
+default = true
+[[option]]
+id = "show_star"
+label = "Star in the middle"
+type = "toggle"
+default = true
+[[option]]
+id = "show_time"
+label = "Digital time"
+type = "toggle"
+default = true
+
+[[layer]]
+type = "circle"
+cx = 160
+cy = 160
+r = 156
+fill = "{disc}"
+[[layer]]
+type = "ray"
+repeat = 60
+cx = 160
+cy = 160
+angle = "i * 6"
+r1 = "i % 5 == 0 ? 146 : 149"
+r2 = 152
+width = 1
+color = "=alpha(ink, i % 5 == 0 ? 0.7 : 0.25)"
+[[layer]]
+type = "circle"
+repeat = 3
+show = "i < 2 || show_seconds"
+cx = 160
+cy = 160
+r = "64 + i * 32"
+stroke = 1
+stroke_color = "=alpha(ink, 0.16)"
+
+# Hour
+[[layer]]
+type = "arc"
+repeat = 18
+cx = 160
+cy = 160
+r = 64
+start = "(hour12 % 12 + minute / 60) * 30 - (i + 1) * tail / 18"
+sweep = "tail / 18 + 0.4"
+width = "5 - i * 0.2"
+color = "=alpha(ink, 0.6 * (1 - i / 18) ^ 2)"
+[[layer]]
+type = "circle"
+cx = "160 + sin((hour12 % 12 + minute / 60) * 30) * 64"
+cy = "160 - cos((hour12 % 12 + minute / 60) * 30) * 64"
+r = 10
+fill = "{ink}"
+# Minute
+[[layer]]
+type = "arc"
+repeat = 18
+cx = 160
+cy = 160
+r = 96
+start = "(minute + second / 60) * 6 - (i + 1) * tail / 18"
+sweep = "tail / 18 + 0.4"
+width = "3.4 - i * 0.12"
+color = "=alpha(ink, 0.55 * (1 - i / 18) ^ 2)"
+[[layer]]
+type = "circle"
+cx = "160 + sin((minute + second / 60) * 6) * 96"
+cy = "160 - cos((minute + second / 60) * 6) * 96"
+r = 6.5
+fill = "{ink}"
+# Second
+[[layer]]
+type = "arc"
+show = "show_seconds"
+repeat = 18
+cx = 160
+cy = 160
+r = 128
+start = "seconds * 6 - (i + 1) * tail / 18"
+sweep = "tail / 18 + 0.4"
+width = "2 - i * 0.06"
+color = "=alpha(second_color, 0.7 * (1 - i / 18) ^ 2)"
+[[layer]]
+type = "circle"
+show = "show_seconds"
+cx = "160 + sin(seconds * 6) * 128"
+cy = "160 - cos(seconds * 6) * 128"
+r = 4
+fill = "{second_color}"
+
+[[layer]]
+type = "icon"
+show = "show_star"
+name = "star"
+x = "160 - 17"
+y = "show_time ? 124 : 143"
+size = 34
+color = "{ink}"
+[[layer]]
+type = "text"
+show = "show_time"
+text = "{hh}:{mm}"
+x = 160
+y = "show_star ? 180 : 160"
+valign = "middle"
+align = "center"
+size = 19
+weight = 500
+font = "{font}"
+color = "{ink}"

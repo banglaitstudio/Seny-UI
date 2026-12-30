@@ -1,0 +1,57 @@
+SENY UI FOR THE MAC
+
+Wallpaper, 15 widgets, lyrics and a bar in place of the Dock.
+macOS 12 or newer, Apple silicon and Intel.
+
+
+INSTALL
+
+1. Drag Seny UI into the Applications folder next to it.
+2. Open Seny UI from Applications. macOS says it could not check the app,
+   because it is not signed with a paid Apple certificate. Choose Done.
+3. Open System Settings, Privacy & Security, scroll down and choose
+   "Open Anyway" beside Seny UI. You need to do this only once.
+   (On macOS 14 and older: right-click Seny UI, then Open.)
+
+The source code is under the MIT License: github.com/banglaitstudio/Seny-UI
+
+
+USE
+
+Star in the bar or menu bar    settings (also Control Option S)
+Wi-Fi and sound icons          Wi-Fi, volume, brightness, background apps
+Drag a widget                  moves it, near edges and the middle it snaps
+Right-click a widget           customise, lock, keep above windows, remove
+Right-click an app             keep in the bar, show, quit
+Click the front app            hides it, a second click brings it back
+
+
+WHAT MACOS MAY ASK
+
+Control Spotify or Music       to show the song and pause or skip it
+Record system audio            for widgets that move with the sound (macOS 14.2
+                               and newer). Nothing is recorded or sent
+Accessibility                  only if you use the search button, which presses
+                               Command Space for you
+
+Say no to any of them and everything else still works.
+
+
+THE DOCK
+
+While the Seny bar shows, the Dock hides. Quitting Seny UI brings it back with
+your own settings. You can also keep the Dock: settings, Bar, Show, Mac Dock.
+
+
+REMOVE
+
+1. Quit Seny UI: right-click the star in the menu bar, then Quit Seny UI.
+2. Move Seny UI from Applications to the Bin.
+3. Your settings stay in ~/Library/Application Support/Seny UI. Delete that
+   folder too if you do not want them.
+
+Lyrics come from lrclib.net, which receives the song's title, artist, album and
+length. Weather comes from open-meteo.com for the city you type in. Covers of
+Apple Music songs come from Apple's iTunes search.
+
+Made by BanglaIT Studio

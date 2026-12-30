@@ -1,0 +1,110 @@
+[skin]
+name = "Tategaki"
+author = "Seny UI"
+group = "Calendar"
+about = "Date and time brushed top to bottom, signed with the Seny seal"
+width = 200
+height = "size * 9.6 + 24"
+fps = 1
+
+[[option]]
+id = "ink"
+label = "Ink"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "seal"
+label = "Seal"
+type = "color"
+default = "#C8402F"
+[[option]]
+id = "font"
+label = "Font"
+type = "font"
+default = "Seny Mincho"
+[[option]]
+id = "size"
+label = "Text size"
+type = "number"
+default = 36
+min = 18
+max = 72
+step = 1
+unit = "px"
+[[option]]
+id = "show_time"
+label = "Time"
+type = "toggle"
+default = true
+[[option]]
+id = "show_seal"
+label = "Seal"
+type = "toggle"
+default = true
+
+[[option]]
+id = "shade"
+label = "Shade behind text"
+type = "number"
+default = 0.45
+min = 0.0
+max = 1.0
+step = 0.05
+
+[[layer]]
+type = "text"
+shade = "shade"
+repeat = "len(kanji(month) + '月' + kanji(day) + '日')"
+text = "{char(kanji(month) + '月' + kanji(day) + '日', i)}"
+x = "w - 14 - size / 2"
+y = "14 + size * 0.5 + i * size * 1.18"
+valign = "middle"
+align = "center"
+size = "size"
+weight = 700
+font = "{font}"
+color = "{ink}"
+[[layer]]
+type = "text"
+shade = "shade"
+repeat = 3
+text = "{i == 0 ? day_kanji(0) : i == 1 ? '曜' : '日'}"
+x = "w - 14 - size * 1.75"
+y = "14 + size * 1.4 + i * size * 0.86"
+valign = "middle"
+align = "center"
+size = "size * 0.7"
+weight = 500
+font = "{font}"
+color = "=alpha(ink, 0.85)"
+[[layer]]
+type = "text"
+shade = "shade"
+show = "show_time"
+repeat = "len((hour24 < 12 ? '午前' : '午後') + kanji(hour24 % 12) + '時' + kanji(minute) + '分')"
+text = "{char((hour24 < 12 ? '午前' : '午後') + kanji(hour24 % 12) + '時' + kanji(minute) + '分', i)}"
+x = "w - 14 - size * 2.75"
+y = "14 + size * 2.3 + i * size * 0.72"
+valign = "middle"
+align = "center"
+size = "size * 0.56"
+weight = 500
+font = "{font}"
+color = "=alpha(ink, 0.7)"
+[[layer]]
+type = "rect"
+show = "show_seal"
+x = "w - 14 - size * 2.1"
+y = "14 + size * 4.35"
+w = "size * 0.72"
+h = "size * 0.72"
+radius = 4
+fill = "{seal}"
+[[layer]]
+type = "icon"
+show = "show_seal"
+name = "star"
+x = "w - 14 - size * 2.1 + size * 0.1"
+y = "14 + size * 4.35 + size * 0.1"
+size = "size * 0.52"
+color = "#FFF4EC"

@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest a feature or a widget
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Seny UI to do?
+      description: Tell us what you want to achieve. A sketch or a picture is welcome.
+    validations:
+      required: true

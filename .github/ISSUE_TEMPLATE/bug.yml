@@ -1,0 +1,40 @@
+name: Something is wrong
+description: Report a bug in Seny UI
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you get? A screenshot helps a lot.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Wallpaper, Widgets, Taskbar, Music and lyrics, Quick panel, Settings, Install or uninstall, Something else]
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows or macOS version
+      description: Press Win + R, type winver and copy the version and build. On a Mac, Apple menu, About This Mac
+      placeholder: Windows 11, 25H2, build 26200, or macOS 15.5 on an M2
+    validations:
+      required: true
+  - type: input
+    id: seny
+    attributes:
+      label: Seny UI version
+      description: Settings, About
+      placeholder: 1.3.0
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Paste %APPDATA%\Seny UI\log.txt, on a Mac ~/Library/Application Support/Seny UI/log.txt. It can contain file names from your PC, so have a look first.
+      render: text

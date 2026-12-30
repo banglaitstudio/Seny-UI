@@ -1,0 +1,217 @@
+[skin]
+name = "Mixtape"
+author = "Seny UI"
+group = "Music"
+about = "The tape winds from one reel to the other as the song plays"
+width = 356
+height = 226
+fps = "playing ? 30 : 2"
+scroll = "volume"
+
+[[option]]
+id = "shell"
+label = "Shell"
+type = "color"
+default = "#1E324A"
+[[option]]
+id = "label"
+label = "Label"
+type = "color"
+default = "#E6F0F7"
+[[option]]
+id = "pen"
+label = "Pen"
+type = "color"
+default = "#1B2F47"
+[[option]]
+id = "stripe"
+label = "Stripe"
+type = "color"
+default = "#546C88"
+[[option]]
+id = "font"
+label = "Handwriting"
+type = "font"
+default = "Caveat"
+[[option]]
+id = "side"
+label = "Side"
+type = "text"
+default = "A"
+
+[[layer]]
+type = "rect"
+w = "w"
+h = "h"
+radius = 14
+fill = "{shell}"
+stroke = 1
+stroke_color = "#E6F4FF2E"
+action = "play_pause"
+[[layer]]
+type = "circle"
+repeat = 4
+cx = "i % 2 == 0 ? 14 : w - 14"
+cy = "i < 2 ? 14 : h - 14"
+r = 3.6
+fill = "=mix(shell, '#000000', 0.45)"
+[[layer]]
+type = "rect"
+x = 28
+y = 18
+w = "w - 56"
+h = 140
+radius = 8
+fill = "{label}"
+[[layer]]
+type = "text"
+text = "{side}"
+x = 44
+y = 30
+size = 24
+font = "Anton"
+color = "{pen}"
+[[layer]]
+type = "text"
+text = "{title}"
+x = 70
+y = 50
+valign = "bottom"
+w = "w - 118"
+size = 25
+weight = 700
+font = "{font}"
+color = "{pen}"
+[[layer]]
+type = "line"
+x1 = 70
+x2 = "w - 44"
+y1 = 56
+y2 = 56
+width = 1
+color = "=alpha(pen, 0.3)"
+[[layer]]
+type = "text"
+text = "{artist}"
+x = 70
+y = 76
+valign = "bottom"
+w = "w - 118"
+size = 20
+weight = 500
+font = "{font}"
+color = "=alpha(pen, 0.85)"
+[[layer]]
+type = "line"
+x1 = 70
+x2 = "w - 44"
+y1 = 81
+y2 = 81
+width = 1
+color = "=alpha(pen, 0.3)"
+[[layer]]
+type = "rect"
+x = 28
+y = 92
+w = "w - 56"
+h = 48
+fill = "{stripe}"
+
+# Window with both reels
+[[layer]]
+type = "rect"
+x = 88
+y = 94
+w = 180
+h = 44
+radius = 22
+fill = "=mix(shell, '#000000', 0.62)"
+[[layer]]
+type = "circle"
+cx = 116
+cy = 116
+r = "20 + 26 * (1 - progress)"
+fill = "#3A2A22"
+clip = ["100", "96", "156", "40"]
+[[layer]]
+type = "circle"
+cx = 240
+cy = 116
+r = "20 + 26 * progress"
+fill = "#3A2A22"
+clip = ["100", "96", "156", "40"]
+[[layer]]
+type = "circle"
+repeat = 2
+cx = "i == 0 ? 116 : 240"
+cy = 116
+r = 17
+fill = "{label}"
+[[layer]]
+type = "circle"
+repeat = 2
+cx = "i == 0 ? 116 : 240"
+cy = 116
+r = 12
+fill = "=mix(shell, '#000000', 0.62)"
+[[layer]]
+type = "ray"
+repeat = 12
+cx = "i < 6 ? 116 : 240"
+cy = 116
+angle = "i * 60 - position * (i < 6 ? 70 + progress * 50 : 120 - progress * 50)"
+r1 = 7.5
+r2 = 13
+width = 3.4
+color = "{label}"
+[[layer]]
+type = "text"
+text = "{remaining_text}"
+show = "has_media"
+x = 178
+y = 116
+valign = "middle"
+align = "center"
+size = 11
+font = "Geist Mono"
+color = "=alpha(label, 0.75)"
+
+# Lower edge
+[[layer]]
+type = "path"
+d = "M66 226 L78 178 H278 L290 226 Z"
+fill = "=mix(shell, '#000000', 0.28)"
+[[layer]]
+type = "circle"
+repeat = 2
+cx = "i == 0 ? 104 : 252"
+cy = 205
+r = 6
+fill = "=mix(shell, '#000000', 0.62)"
+[[layer]]
+type = "icon"
+x = 134
+y = 194
+size = 20
+name = "skip-back"
+style = "solid"
+color = "=alpha(label, 0.35 + 0.6 * hover)"
+action = "prev"
+[[layer]]
+type = "icon"
+x = 168
+y = 194
+size = 20
+name = "=playing ? 'pause' : 'play'"
+style = "solid"
+color = "=alpha(label, 0.35 + 0.6 * hover)"
+action = "play_pause"
+[[layer]]
+type = "icon"
+x = 202
+y = 194
+size = 20
+name = "skip-forward"
+style = "solid"
+color = "=alpha(label, 0.35 + 0.6 * hover)"
+action = "next"

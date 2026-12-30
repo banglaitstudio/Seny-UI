@@ -1,0 +1,27 @@
+name: It works here
+description: Tell us how Seny UI runs on your version of Windows or macOS
+labels: [compatibility]
+body:
+  - type: input
+    id: windows
+    attributes:
+      label: Windows or macOS version
+      description: Press Win + R, type winver and copy the version and build
+    validations:
+      required: true
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: What did you try, and did it work?
+      options:
+        - label: Picture wallpaper
+        - label: Video wallpaper
+        - label: Spotify and lyrics
+        - label: Weather
+        - label: Wi-Fi and Bluetooth
+        - label: Brightness
+        - label: More than one display
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything odd?

@@ -1,0 +1,99 @@
+[skin]
+name = "Yearfield"
+author = "Seny UI"
+group = "Calendar"
+about = "One dot for every day of the year, the star is today"
+width = "72 * gap + 24"
+height = "4 * gap + 70"
+fps = 0.2
+
+[[option]]
+id = "ink"
+label = "Colour"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "gap"
+label = "Dot spacing"
+type = "number"
+default = 11
+min = 7
+max = 20
+step = 0.5
+unit = "px"
+[[option]]
+id = "dot"
+label = "Dot size"
+type = "number"
+default = 2.4
+min = 1
+max = 6
+step = 0.1
+unit = "px"
+[[option]]
+id = "ahead"
+label = "Days ahead"
+type = "number"
+default = 0.28
+min = 0.0
+max = 1.0
+step = 0.02
+[[option]]
+id = "font"
+label = "Font"
+type = "font"
+default = "Geist"
+[[option]]
+id = "show_text"
+label = "Text"
+type = "toggle"
+default = true
+
+[[option]]
+id = "shade"
+label = "Shade behind text"
+type = "number"
+default = 0.4
+min = 0.0
+max = 1.0
+step = 0.05
+
+[[layer]]
+type = "circle"
+repeat = "year_days"
+show = "i + 1 != year_day"
+cx = "12 + (i % 73) * gap"
+cy = "12 + floor(i / 73) * gap"
+r = "dot"
+fill = "=alpha(ink, i + 1 < year_day ? 0.92 : ahead)"
+[[layer]]
+type = "icon"
+name = "star"
+x = "12 + ((year_day - 1) % 73) * gap - dot * 3.2"
+y = "12 + floor((year_day - 1) / 73) * gap - dot * 3.2"
+size = "dot * 6.4"
+color = "{ink}"
+[[layer]]
+type = "text"
+shade = "shade"
+show = "show_text"
+text = "{day} {month_name}"
+x = "12 - dot"
+y = "h - 14"
+valign = "bottom"
+size = 15
+weight = 500
+font = "{font}"
+color = "{ink}"
+[[layer]]
+type = "text"
+shade = "shade"
+show = "show_text"
+text = "{year_days - year_day == 0 ? 'Last day of ' + year : year_days - year_day == 1 ? '1 day left in ' + year : (year_days - year_day) + ' days left in ' + year}"
+x = "w - 12 + dot"
+y = "h - 14"
+valign = "bottom"
+align = "right"
+size = 15
+font = "{font}"
+color = "=alpha(ink, 0.75)"
