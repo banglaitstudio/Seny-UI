@@ -1,0 +1,11 @@
+* text=auto eol=lf
+# Windows needs these endings, also on other systems
+*.bat text eol=crlf
+package/README.txt text eol=crlf
+docs/*.txt text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+*.ico binary
+*.ttf binary

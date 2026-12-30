@@ -1,0 +1,136 @@
+[skin]
+name = "Daybreak"
+author = "Seny UI"
+group = "Clock"
+about = "The weekday fills with light from midnight to midnight"
+width = "760 * size"
+height = "206 * size"
+fps = 1
+
+[[option]]
+id = "ink"
+label = "Colour"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "font"
+label = "Weekday font"
+type = "font"
+default = "Krona One"
+[[option]]
+id = "font2"
+label = "Small text font"
+type = "font"
+default = "Geist"
+[[option]]
+id = "size"
+label = "Text size"
+type = "number"
+default = 1.0
+min = 0.6
+max = 1.8
+step = 0.05
+unit = "x"
+[[option]]
+id = "spacing"
+label = "Letter spacing"
+type = "number"
+default = 0.1
+min = 0.0
+max = 0.5
+step = 0.01
+[[option]]
+id = "hollow"
+label = "Unfilled part"
+type = "number"
+default = 0.75
+min = 0.0
+max = 1.0
+step = 0.05
+[[option]]
+id = "show_date"
+label = "Date"
+type = "toggle"
+default = true
+[[option]]
+id = "show_time"
+label = "Time"
+type = "toggle"
+default = true
+[[option]]
+id = "marker"
+label = "Daylight marker"
+type = "toggle"
+default = true
+
+[[option]]
+id = "shade"
+label = "Shade behind text"
+type = "number"
+default = 0.25
+min = 0.0
+max = 1.0
+step = 0.05
+
+[[layer]]
+type = "text"
+shade = "shade"
+id = "word"
+text = "{upper(weekday)}"
+x = "w / 2"
+y = "46 * size"
+w = "w - 24"
+fit = 1
+size = "84 * size"
+font = "{font}"
+spacing = "spacing"
+align = "center"
+stroke = "1.5 * size"
+color = "{alpha(ink, hollow)}"
+
+[[layer]]
+type = "text"
+text = "{upper(weekday)}"
+x = "w / 2"
+y = "46 * size"
+w = "w - 24"
+fit = 1
+size = "84 * size"
+font = "{font}"
+spacing = "spacing"
+align = "center"
+color = "{ink}"
+clip = ["0", "0", "word.x + word.w * day_fraction", "h"]
+
+[[layer]]
+type = "rect"
+show = "marker"
+x = "word.x + word.w * day_fraction"
+y = "32 * size"
+w = "1.5 * size"
+h = "word.h + 28 * size"
+fill = "{ink}"
+
+[[layer]]
+type = "text"
+shade = "shade"
+show = "show_date"
+text = "{day} {month_name} {year}"
+x = "word.x + 2"
+y = "word.y2 + 30 * size"
+size = "19 * size"
+font = "{font2}"
+color = "{ink}"
+
+[[layer]]
+type = "text"
+shade = "shade"
+show = "show_time"
+text = "{hh}:{mm} {ampm}"
+x = "word.x2 - 2"
+y = "word.y2 + 30 * size"
+size = "19 * size"
+weight = 500
+font = "{font2}"
+align = "right"
+color = "{ink}"

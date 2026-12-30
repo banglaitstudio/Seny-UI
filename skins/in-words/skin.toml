@@ -1,0 +1,79 @@
+[skin]
+name = "In Words"
+author = "Seny UI"
+group = "Clock"
+about = "The time the way you would say it"
+width = 620
+height = "size * 2.1 + (show_date ? 44 : 8)"
+fps = 0.5
+
+[[option]]
+id = "ink"
+label = "Colour"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "font"
+label = "Font"
+type = "font"
+default = "Instrument Serif"
+[[option]]
+id = "size"
+label = "Text size"
+type = "number"
+default = 72
+min = 28
+max = 130
+step = 1
+unit = "px"
+[[option]]
+id = "italic"
+label = "Italic"
+type = "toggle"
+default = false
+[[option]]
+id = "align"
+label = "Alignment"
+type = "choice"
+default = "left"
+choices = ["left", "center", "right"]
+[[option]]
+id = "show_date"
+label = "Day and date"
+type = "toggle"
+default = true
+
+[[option]]
+id = "shade"
+label = "Shade behind text"
+type = "number"
+default = 0.5
+min = 0.0
+max = 1.0
+step = 0.05
+
+[[layer]]
+type = "text"
+shade = "shade"
+id = "t"
+text = "{time_words}"
+x = "align == 'left' ? 4 : align == 'right' ? w - 4 : w / 2"
+y = 10
+w = "w - 8"
+lines = 2
+line_height = 1.0
+size = "size"
+italic = "italic"
+align = "{align}"
+font = "{font}"
+color = "{ink}"
+[[layer]]
+type = "text"
+shade = "shade"
+show = "show_date"
+text = "{weekday}, {day} {month_name}"
+x = "align == 'left' ? 6 : align == 'right' ? w - 6 : w / 2"
+y = "t.y2 + size * 0.2 + 18"
+size = 18
+align = "{align}"
+color = "=alpha(ink, 0.8)"

@@ -1,0 +1,99 @@
+[skin]
+name = "Verse"
+author = "Seny UI"
+group = "Music"
+about = "Only the words, large, the current line lit"
+width = "width"
+height = "(before + after + 1) * size * 1.5 + 16"
+fps = "playing ? 30 : 2"
+
+[[option]]
+id = "ink"
+label = "Colour"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "glow_color"
+label = "Glow colour"
+type = "color"
+default = "#7DB9EE"
+[[option]]
+id = "glow"
+label = "Glow strength"
+type = "number"
+default = 1.0
+min = 0.0
+max = 1.8
+step = 0.05
+[[option]]
+id = "font"
+label = "Font"
+type = "font"
+default = "Instrument Serif"
+[[option]]
+id = "size"
+label = "Text size"
+type = "number"
+default = 44
+min = 18
+max = 96
+step = 1
+unit = "px"
+[[option]]
+id = "width"
+label = "Width"
+type = "number"
+default = 820
+min = 300
+max = 1600
+step = 10
+unit = "px"
+[[option]]
+id = "align"
+label = "Alignment"
+type = "choice"
+default = "center"
+choices = ["left", "center", "right"]
+[[option]]
+id = "before"
+label = "Lines before"
+type = "number"
+default = 1
+min = 0
+max = 4
+step = 1
+[[option]]
+id = "after"
+label = "Lines after"
+type = "number"
+default = 2
+min = 0
+max = 5
+step = 1
+
+[[option]]
+id = "shade"
+label = "Shade behind text"
+type = "number"
+default = 0.5
+min = 0.0
+max = 1.0
+step = 0.05
+
+[[layer]]
+type = "lyrics"
+shade = "shade"
+x = 24
+y = 8
+w = "w - 48"
+h = "h - 16"
+size = "size"
+line_height = 1.5
+before = "before"
+after = "after"
+align = "{align}"
+font = "{font}"
+color = "{ink}"
+dim = "=alpha(ink, 0.38)"
+glow = "glow"
+glow_color = "{glow_color}"

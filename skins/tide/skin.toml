@@ -1,0 +1,97 @@
+[skin]
+name = "Tide"
+author = "Seny UI"
+group = "Clock"
+about = "The clock stands on the water and the music moves its reflection"
+width = 640
+height = "show_track ? 300 : 268"
+fps = "level > 0.01 ? 45 : 2"
+scroll = "volume"
+
+[[option]]
+id = "ink"
+label = "Colour"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "water"
+label = "Reflection"
+type = "color"
+default = "#9CC9EE"
+[[option]]
+id = "font"
+label = "Font"
+type = "font"
+default = "Michroma"
+[[option]]
+id = "bars"
+label = "Bars"
+type = "number"
+default = 72
+min = 16
+max = 128
+step = 4
+[[option]]
+id = "depth"
+label = "Depth"
+type = "number"
+default = 110
+min = 40
+max = 130
+step = 5
+unit = "px"
+[[option]]
+id = "show_track"
+label = "Track name"
+type = "toggle"
+default = true
+
+[[option]]
+id = "shade"
+label = "Shade behind text"
+type = "number"
+default = 0.3
+min = 0.0
+max = 1.0
+step = 0.05
+
+[[layer]]
+type = "text"
+shade = "shade"
+id = "time"
+text = "{hh}:{mm}"
+x = "w / 2"
+y = 128
+valign = "bottom"
+align = "center"
+size = 118
+font = "{font}"
+color = "{ink}"
+[[layer]]
+type = "rect"
+x = 0
+y = 140
+w = "w"
+h = 1
+fill = "=alpha(ink, 0.7)"
+[[layer]]
+type = "spectrum"
+style = "hang"
+x = 0
+y = 146
+w = "w"
+h = "depth"
+bars = "bars"
+gap = 4
+color = "=alpha(water, 0.8)"
+[[layer]]
+type = "text"
+shade = "shade"
+show = "show_track && has_media"
+text = "{title}, {artist}"
+x = "w / 2"
+y = 280
+w = "w - 40"
+align = "center"
+size = 14
+color = "=alpha(ink, 0.75)"

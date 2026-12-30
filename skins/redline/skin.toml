@@ -1,0 +1,240 @@
+[skin]
+name = "Redline"
+author = "Seny UI"
+group = "System"
+about = "Processor on the rev counter, memory on the fuel gauge"
+width = 424
+height = 244
+fps = 2
+
+[[option]]
+id = "ink"
+label = "Dial"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "needle"
+label = "Needle and redline"
+type = "color"
+default = "#F2513F"
+[[option]]
+id = "face"
+label = "Face"
+type = "color"
+default = "#080B10D9"
+[[option]]
+id = "font"
+label = "Font"
+type = "font"
+default = "Saira SemiCondensed"
+[[option]]
+id = "red_from"
+label = "Redline starts at"
+type = "number"
+default = 80
+min = 50
+max = 100
+step = 5
+unit = "%"
+[[option]]
+id = "show_ram"
+label = "Memory gauge"
+type = "toggle"
+default = true
+[[option]]
+id = "show_net"
+label = "Network and disk"
+type = "toggle"
+default = true
+
+[[layer]]
+type = "circle"
+cx = 122
+cy = 122
+r = 118
+fill = "{face}"
+[[layer]]
+type = "circle"
+cx = 122
+cy = 122
+r = 117.5
+stroke = 1
+stroke_color = "=alpha(ink, 0.2)"
+[[layer]]
+type = "arc"
+cx = 122
+cy = 122
+r = 107
+start = "225 + red_from * 2.7"
+sweep = "(100 - red_from) * 2.7"
+width = 5
+color = "{needle}"
+[[layer]]
+type = "ray"
+repeat = 51
+cx = 122
+cy = 122
+angle = "225 + i * 5.4"
+r1 = "i % 5 == 0 ? 94 : 101"
+r2 = 109.5
+width = "i % 5 == 0 ? 2 : 1"
+color = "=i * 2 >= red_from ? needle : alpha(ink, i % 5 == 0 ? 0.95 : 0.5)"
+[[layer]]
+type = "text"
+repeat = 11
+text = "{i}"
+x = "122 + sin(225 + i * 27) * 80"
+y = "122 - cos(225 + i * 27) * 80"
+valign = "middle"
+align = "center"
+size = 19
+weight = 500
+font = "{font}"
+color = "=i * 10 >= red_from ? needle : ink"
+[[layer]]
+type = "text"
+text = "CPU x10%"
+x = 122
+y = 82
+valign = "middle"
+align = "center"
+size = 11.5
+font = "{font}"
+color = "=alpha(ink, 0.6)"
+[[layer]]
+type = "text"
+text = "{round(cpu * 100)}"
+x = 122
+y = 180
+valign = "middle"
+align = "center"
+size = 34
+weight = 600
+font = "{font}"
+color = "{ink}"
+[[layer]]
+type = "ray"
+cx = 122
+cy = 122
+angle = "225 + cpu * 270"
+r1 = -16
+r2 = 92
+width = 3.2
+round = 1
+color = "{needle}"
+[[layer]]
+type = "circle"
+cx = 122
+cy = 122
+r = 9
+fill = "#1A222C"
+stroke = 1
+stroke_color = "=alpha(ink, 0.35)"
+
+# Memory
+[[layer]]
+type = "circle"
+show = "show_ram"
+cx = 344
+cy = 80
+r = 72
+fill = "{face}"
+[[layer]]
+type = "circle"
+show = "show_ram"
+cx = 344
+cy = 80
+r = 71.5
+stroke = 1
+stroke_color = "=alpha(ink, 0.2)"
+[[layer]]
+type = "ray"
+show = "show_ram"
+repeat = 9
+cx = 344
+cy = 80
+angle = "300 + i * 15"
+r1 = "i % 4 == 0 ? 50 : 55"
+r2 = 61
+width = "i % 4 == 0 ? 2 : 1"
+color = "=i == 8 ? needle : alpha(ink, i % 4 == 0 ? 0.95 : 0.5)"
+[[layer]]
+type = "text"
+show = "show_ram"
+repeat = 2
+text = "{i == 0 ? '0' : 'F'}"
+x = "i == 0 ? 304 : 384"
+y = 84
+valign = "middle"
+align = "center"
+size = 15
+weight = 500
+font = "{font}"
+color = "=i == 0 ? ink : needle"
+[[layer]]
+type = "ray"
+show = "show_ram"
+cx = 344
+cy = 80
+angle = "300 + ram * 120"
+r1 = -9
+r2 = 50
+width = 2.4
+round = 1
+color = "{needle}"
+[[layer]]
+type = "circle"
+show = "show_ram"
+cx = 344
+cy = 80
+r = 6
+fill = "#1A222C"
+stroke = 1
+stroke_color = "=alpha(ink, 0.35)"
+[[layer]]
+type = "text"
+show = "show_ram"
+text = "{fix(ram_used, 1)} of {round(ram_total)} GB"
+x = 344
+y = 114
+valign = "middle"
+align = "center"
+size = 13
+font = "{font}"
+color = "=alpha(ink, 0.8)"
+
+[[layer]]
+type = "rect"
+show = "show_net"
+x = 262
+y = 168
+w = 162
+h = 72
+radius = 12
+fill = "{face}"
+stroke = 1
+stroke_color = "=alpha(ink, 0.16)"
+[[layer]]
+type = "text"
+show = "show_net"
+repeat = 3
+text = "{pick(i, 'Down|Up|Disk free')}"
+x = 276
+y = "186 + i * 18"
+valign = "middle"
+size = 13
+font = "{font}"
+color = "=alpha(ink, 0.6)"
+[[layer]]
+type = "text"
+show = "show_net"
+repeat = 3
+text = "{i == 0 ? net_down_text : i == 1 ? net_up_text : round(disk_free) + ' GB'}"
+x = 410
+y = "186 + i * 18"
+valign = "middle"
+align = "right"
+size = 13
+weight = 500
+font = "{font}"
+color = "{ink}"

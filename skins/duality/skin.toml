@@ -1,0 +1,126 @@
+[skin]
+name = "Duality"
+author = "Seny UI"
+group = "Clock"
+about = "Hours in the light, minutes in the dark, with colour leaking down the seam"
+width = 380
+height = 232
+fps = "drips ? 20 : 1"
+
+[[option]]
+id = "light"
+label = "Light side"
+type = "color"
+default = "#ECEFEC"
+[[option]]
+id = "dark"
+label = "Dark side"
+type = "color"
+default = "#0E0F14"
+[[option]]
+id = "font"
+label = "Number font"
+type = "font"
+default = "Anton"
+[[option]]
+id = "drip1"
+label = "First leak"
+type = "color"
+default = "#6FC3D6"
+[[option]]
+id = "drip2"
+label = "Second leak"
+type = "color"
+default = "#F2664F"
+[[option]]
+id = "drip3"
+label = "Third leak"
+type = "color"
+default = "#E9B25C"
+[[option]]
+id = "drips"
+label = "Colour leaks"
+type = "toggle"
+default = true
+[[option]]
+id = "radius"
+label = "Corner radius"
+type = "number"
+default = 20
+min = 0
+max = 60
+step = 1
+unit = "px"
+[[option]]
+id = "show_date"
+label = "Day and date"
+type = "toggle"
+default = true
+
+[[layer]]
+type = "rect"
+w = "w"
+h = "h"
+radius = "radius"
+fill = "{light}"
+clip = ["0", "0", "w / 2", "h"]
+[[layer]]
+type = "rect"
+w = "w"
+h = "h"
+radius = "radius"
+fill = "{dark}"
+clip = ["w / 2", "0", "w / 2", "h"]
+
+[[layer]]
+type = "text"
+text = "{pad(hour, 2)}"
+x = "w * 0.25 - 6"
+y = "show_date ? 98 : h / 2"
+valign = "middle"
+align = "center"
+size = 128
+font = "{font}"
+color = "{dark}"
+[[layer]]
+type = "text"
+text = "{mm}"
+x = "w * 0.75 + 6"
+y = "show_date ? 98 : h / 2"
+valign = "middle"
+align = "center"
+size = 128
+font = "{font}"
+color = "{light}"
+
+[[layer]]
+type = "rect"
+show = "drips"
+repeat = 15
+x = "w / 2 - 30 + i * 4"
+y = 0
+w = "2 + rnd(i) * 1.6"
+h = "h * (0.12 + 0.8 * noise(i * 7.3 + clock * 0.22) * (1 - abs(i - 7) / 9))"
+fill = "=pick(i % 5, drip1 + '|' + dark + '|' + drip2 + '|' + light + '|' + drip3)"
+
+[[layer]]
+type = "text"
+show = "show_date"
+text = "{weekday}"
+x = 24
+y = "h - 26"
+valign = "bottom"
+size = 15
+weight = 500
+color = "{dark}"
+[[layer]]
+type = "text"
+show = "show_date"
+text = "{day} {month_name}"
+x = "w - 24"
+y = "h - 26"
+valign = "bottom"
+align = "right"
+size = 15
+weight = 500
+color = "{light}"

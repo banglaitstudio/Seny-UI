@@ -1,0 +1,161 @@
+[skin]
+name = "Horizon"
+author = "Seny UI"
+group = "Weather"
+about = "Today's sun on its way from sunrise to sunset, with the weather below it"
+width = 400
+height = 236
+fps = 0.2
+
+[[option]]
+id = "ink"
+label = "Colour"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "sun"
+label = "Sun"
+type = "color"
+default = "#FFD79A"
+[[option]]
+id = "font"
+label = "Temperature font"
+type = "font"
+default = "Newsreader"
+[[option]]
+id = "glass"
+label = "Glass card"
+type = "toggle"
+default = true
+[[option]]
+id = "tint"
+label = "Card tint"
+type = "color"
+default = "#0B121A73"
+[[option]]
+id = "show_path"
+label = "Sun path"
+type = "toggle"
+default = true
+[[option]]
+id = "show_details"
+label = "High, low and wind"
+type = "toggle"
+default = true
+
+[[layer]]
+type = "glass"
+show = "glass"
+w = "w"
+h = "h"
+radius = 22
+fill = "{tint}"
+
+# t is the share of daylight that has passed
+[[layer]]
+type = "circle"
+show = "show_path && has_weather"
+repeat = 49
+cx = "28 + (w - 56) * i / 48"
+cy = "96 - 62 * sin(180 * i / 48)"
+r = "i % 8 == 0 ? 1.8 : 1.1"
+fill = "=i / 48 <= (minute_of_day - sunrise) / (sunset - sunrise) ? sun : alpha(ink, 0.4)"
+[[layer]]
+type = "rect"
+show = "show_path && has_weather"
+x = 28
+y = 104
+w = "w - 56"
+h = 1
+fill = "=alpha(ink, 0.28)"
+[[layer]]
+type = "circle"
+show = "show_path && has_weather && minute_of_day > sunrise && minute_of_day < sunset"
+cx = "28 + (w - 56) * (minute_of_day - sunrise) / (sunset - sunrise)"
+cy = "96 - 62 * sin(180 * (minute_of_day - sunrise) / (sunset - sunrise))"
+r = 9
+fill = "{sun}"
+[[layer]]
+type = "icon"
+show = "show_path && has_weather && (minute_of_day <= sunrise || minute_of_day >= sunset)"
+name = "moon"
+x = "w / 2 - 11"
+y = 62
+size = 22
+color = "{ink}"
+[[layer]]
+type = "text"
+show = "show_path && has_weather"
+text = "{sunrise_text}"
+x = 28
+y = 114
+size = 11.5
+color = "=alpha(ink, 0.65)"
+[[layer]]
+type = "text"
+show = "show_path && has_weather"
+text = "{sunset_text}"
+x = "w - 28"
+y = 114
+align = "right"
+size = 11.5
+color = "=alpha(ink, 0.65)"
+
+[[layer]]
+type = "text"
+id = "deg"
+show = "has_weather"
+text = "{temp}°"
+x = 26
+y = 206
+valign = "bottom"
+size = 78
+font = "{font}"
+color = "{ink}"
+[[layer]]
+type = "text"
+show = "has_weather"
+text = "{weather}"
+x = "deg.x2 + 14"
+y = 164
+w = 180
+size = 17
+weight = 500
+color = "{ink}"
+[[layer]]
+type = "text"
+show = "has_weather"
+text = "{city}"
+x = "deg.x2 + 14"
+y = 190
+w = 150
+size = 13.5
+color = "=alpha(ink, 0.7)"
+[[layer]]
+type = "text"
+show = "has_weather && show_details"
+repeat = 2
+text = "{i == 0 ? 'High ' + temp_hi + '°  Low ' + temp_lo + '°' : 'Wind ' + wind + ' km/h'}"
+x = "w - 28"
+y = "i == 0 ? 165 : 190"
+align = "right"
+size = 13
+color = "=alpha(ink, 0.7)"
+
+[[layer]]
+type = "icon"
+show = "!has_weather"
+name = "cloud-sun"
+x = "w / 2 - 18"
+y = 70
+size = 36
+color = "=alpha(ink, 0.8)"
+[[layer]]
+type = "text"
+show = "!has_weather"
+text = "Set your city in Seny UI, General"
+x = "w / 2"
+y = 132
+align = "center"
+size = 14
+color = "=alpha(ink, 0.8)"

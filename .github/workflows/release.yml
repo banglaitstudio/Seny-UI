@@ -1,0 +1,44 @@
+name: Release
+
+# Push a tag such as v1.3.0 to build the zip and publish the Windows release.
+on:
+  push:
+    tags: ["v*", "!v*-mac"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mingw-w64 zip libfontconfig1-dev
+          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-gnu
+          rustup default stable
+      - name: Test
+        run: cargo test --locked -p seny-core
+      - name: Package
+        run: bash tools/package.sh
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          file="dist/Seny-UI-$version.zip"
+          test -f "$file" || { echo "::error::The tag says $version, but Cargo.toml has another version"; exit 1; }
+          {
+            sed "s/VERSION/$version/g" .github/release-notes.md
+            # The part of the changelog about this version
+            echo "## New in $version"
+            awk -v v="## $version" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md
+          } > notes.md
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$file" --clobber
+          else
+            gh release create "$TAG" "$file" --verify-tag --title "Seny UI $version for Windows" --notes-file notes.md --latest
+          fi

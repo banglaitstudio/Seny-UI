@@ -1,0 +1,107 @@
+[skin]
+name = "Almanac"
+author = "Seny UI"
+group = "Calendar"
+about = "This month at a glance, today set in reverse"
+width = 312
+height = "header ? 316 : 252"
+fps = 0.2
+
+[[option]]
+id = "ink"
+label = "Colour"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "today_text"
+label = "Today's number"
+type = "color"
+default = "#0B121A"
+[[option]]
+id = "font"
+label = "Month font"
+type = "font"
+default = "Newsreader"
+[[option]]
+id = "font2"
+label = "Number font"
+type = "font"
+default = "Geist"
+[[option]]
+id = "glass"
+label = "Glass card"
+type = "toggle"
+default = true
+[[option]]
+id = "tint"
+label = "Card tint"
+type = "color"
+default = "#0B121A73"
+[[option]]
+id = "header"
+label = "Month and year"
+type = "toggle"
+default = true
+[[option]]
+id = "first"
+label = "Week starts on"
+type = "choice"
+default = "Sunday"
+choices = ["Sunday", "Monday", "Saturday"]
+
+[[layer]]
+type = "glass"
+show = "glass"
+w = "w"
+h = "h"
+radius = 22
+fill = "{tint}"
+[[layer]]
+type = "text"
+show = "header"
+text = "{month_name}"
+x = 28
+y = 32
+size = 32
+font = "{font}"
+color = "{ink}"
+[[layer]]
+type = "text"
+show = "header"
+text = "{year}"
+x = "w - 28"
+y = 55
+valign = "bottom"
+align = "right"
+size = 14
+font = "{font2}"
+color = "=alpha(ink, 0.6)"
+[[layer]]
+type = "text"
+repeat = 7
+text = "{pick((i + (first == 'Monday' ? 1 : first == 'Saturday' ? 6 : 0)) % 7, 'S|M|T|W|T|F|S')}"
+x = "38 + i * 39.3"
+y = "h - 218"
+valign = "middle"
+align = "center"
+size = 12
+font = "{font2}"
+color = "=alpha(ink, 0.5)"
+[[layer]]
+type = "circle"
+cx = "38 + ((day - 1 + (month_start + 7 - (first == 'Monday' ? 1 : first == 'Saturday' ? 6 : 0)) % 7) % 7) * 39.3"
+cy = "h - 186 + floor((day - 1 + (month_start + 7 - (first == 'Monday' ? 1 : first == 'Saturday' ? 6 : 0)) % 7) / 7) * 31"
+r = 14.5
+fill = "{ink}"
+[[layer]]
+type = "text"
+repeat = "month_days"
+text = "{i + 1}"
+x = "38 + ((i + (month_start + 7 - (first == 'Monday' ? 1 : first == 'Saturday' ? 6 : 0)) % 7) % 7) * 39.3"
+y = "h - 186 + floor((i + (month_start + 7 - (first == 'Monday' ? 1 : first == 'Saturday' ? 6 : 0)) % 7) / 7) * 31"
+valign = "middle"
+align = "center"
+size = 14
+weight = "i + 1 == day ? 600 : 400"
+font = "{font2}"
+color = "=i + 1 == day ? today_text : alpha(ink, i + 1 < day ? 0.42 : 0.95)"

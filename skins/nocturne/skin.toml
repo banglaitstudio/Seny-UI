@@ -1,0 +1,232 @@
+[skin]
+name = "Nocturne"
+author = "Seny UI"
+group = "Music"
+about = "Spotify controls with the lyrics glowing underneath"
+width = 456
+height = "128 + (show_lyrics ? 20 + (before + after + 1) * lyric_size * 1.62 : 0)"
+fps = "playing ? 30 : 2"
+scroll = "volume"
+
+[[option]]
+id = "ink"
+label = "Text"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "glass"
+label = "Glass card"
+type = "toggle"
+default = true
+[[option]]
+id = "tint"
+label = "Card tint"
+type = "color"
+default = "#0B121A8C"
+[[option]]
+id = "font"
+label = "Title font"
+type = "font"
+default = "Geist"
+[[option]]
+id = "show_cover"
+label = "Cover art"
+type = "toggle"
+default = true
+[[option]]
+id = "show_controls"
+label = "Buttons"
+type = "toggle"
+default = true
+[[option]]
+id = "show_times"
+label = "Track times"
+type = "toggle"
+default = true
+[[option]]
+id = "show_lyrics"
+label = "Lyrics"
+type = "toggle"
+default = true
+[[option]]
+id = "lyric_font"
+label = "Lyrics font"
+type = "font"
+default = "Instrument Serif"
+[[option]]
+id = "lyric_size"
+label = "Lyrics size"
+type = "number"
+default = 28
+min = 14
+max = 48
+step = 1
+unit = "px"
+[[option]]
+id = "lyric_color"
+label = "Lyrics colour"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "glow_color"
+label = "Glow colour"
+type = "color"
+default = "#8CC4F2"
+[[option]]
+id = "glow"
+label = "Glow strength"
+type = "number"
+default = 0.85
+min = 0.0
+max = 1.5
+step = 0.05
+[[option]]
+id = "before"
+label = "Lines before"
+type = "number"
+default = 0
+min = 0
+max = 3
+step = 1
+[[option]]
+id = "after"
+label = "Lines after"
+type = "number"
+default = 2
+min = 0
+max = 4
+step = 1
+
+[[option]]
+id = "shade"
+label = "Shade behind text"
+type = "number"
+default = 0.5
+min = 0.0
+max = 1.0
+step = 0.05
+
+[[layer]]
+type = "glass"
+show = "glass"
+w = "w"
+h = 128
+radius = 22
+fill = "{tint}"
+
+[[layer]]
+type = "image"
+show = "show_cover"
+src = "cover"
+x = 16
+y = 16
+w = 96
+h = 96
+radius = 12
+action = "open_player"
+
+[[layer]]
+type = "text"
+id = "title"
+text = "{title}"
+x = "show_cover ? 130 : 24"
+y = 26
+w = "w - (show_cover ? 130 : 24) - (show_controls ? 140 : 24)"
+size = 17
+weight = 500
+font = "{font}"
+color = "{ink}"
+[[layer]]
+type = "text"
+text = "{artist}"
+x = "show_cover ? 130 : 24"
+y = 50
+w = "w - (show_cover ? 130 : 24) - (show_controls ? 140 : 24)"
+size = 13.5
+font = "{font}"
+color = "=alpha(ink, 0.68)"
+
+[[layer]]
+type = "icon"
+show = "show_controls"
+name = "skip-back"
+style = "solid"
+x = "w - 122"
+y = 34
+size = 17
+color = "=alpha(ink, 0.85)"
+action = "prev"
+[[layer]]
+type = "circle"
+show = "show_controls"
+cx = "w - 74"
+cy = 42
+r = 19
+fill = "{ink}"
+action = "play_pause"
+[[layer]]
+type = "icon"
+show = "show_controls"
+name = "=playing ? 'pause' : 'play'"
+style = "solid"
+x = "w - 74 - 7.5 + (playing ? 0 : 1)"
+y = 34.5
+size = 15
+color = "#0B121A"
+[[layer]]
+type = "icon"
+show = "show_controls"
+name = "skip-forward"
+style = "solid"
+x = "w - 42"
+y = 34
+size = 17
+color = "=alpha(ink, 0.85)"
+action = "next"
+
+[[layer]]
+type = "bar"
+x = "show_cover ? 130 : 24"
+y = 84
+w = "w - (show_cover ? 130 : 24) - 24"
+h = 3
+value = "progress"
+color = "{ink}"
+track = "=alpha(ink, 0.2)"
+action = "seek"
+[[layer]]
+type = "text"
+show = "show_times && has_media"
+text = "{position_text}"
+x = "show_cover ? 130 : 24"
+y = 98
+size = 11.5
+font = "Geist Mono"
+color = "=alpha(ink, 0.6)"
+[[layer]]
+type = "text"
+show = "show_times && has_media"
+text = "{remaining_text}"
+x = "w - 24"
+y = 98
+size = 11.5
+align = "right"
+font = "Geist Mono"
+color = "=alpha(ink, 0.6)"
+
+[[layer]]
+type = "lyrics"
+shade = "shade"
+show = "show_lyrics"
+x = 6
+y = 144
+w = "w - 12"
+h = "h - 144"
+size = "lyric_size"
+line_height = 1.62
+before = "before"
+after = "after"
+font = "{lyric_font}"
+color = "{lyric_color}"
+glow = "glow"
+glow_color = "{glow_color}"

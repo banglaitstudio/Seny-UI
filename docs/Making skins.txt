@@ -1,0 +1,139 @@
+MAKING SKINS FOR SENY UI
+
+A skin is a folder with one text file called skin.toml, plus any pictures it uses.
+Put the folder here:
+
+    %APPDATA%\Seny UI\skins\my-skin\skin.toml
+
+Seny UI notices new and changed skins by itself, about two seconds after you save.
+Open the settings, Widgets, and your skin is in the list.
+
+The quickest start: open any widget in the settings and press "Copy skin". You get
+your own copy of it, opened in your text editor.
+
+To share a skin, zip its folder. Others add it with Widgets, "Add skin".
+
+
+A SMALL COMPLETE SKIN
+
+    [skin]
+    name = "Hello clock"
+    author = "You"
+    group = "Clock"            # Clock, Music, Calendar, System or Weather
+    about = "One line shown in the list"
+    width = 300
+    height = 110
+    fps = 1                    # redraws per second, up to 60
+
+    [[option]]                 # becomes a control in the settings
+    id = "ink"
+    label = "Colour"
+    type = "color"
+    default = "#E6F4FF"
+
+    [[layer]]                  # layers are drawn from top to bottom of the file
+    type = "text"
+    text = "{hh}:{mm}"
+    x = 20
+    y = 24
+    size = 64
+    font = "Michroma"
+    color = "{ink}"
+
+
+OPTIONS
+
+    type        what you get            extra fields
+    color       colour picker           default = "#RRGGBB" or "#RRGGBBAA"
+    font        list of all fonts       default = "Geist"
+    toggle      switch                  default = true
+    number      slider                  min, max, step, unit
+    text        text box
+    choice      list                    choices = ["left", "right"]
+
+
+VALUES
+
+Numbers can be plain (x = 20) or a calculation in quotes (x = "w / 2 - 10").
+Text can hold calculations in braces: text = "{round(cpu * 100)}%"
+Any text property can be one whole calculation if it starts with =
+    color = "=cpu > 0.8 ? '#F2513F' : ink"
+
+Calculations know + - * / % ^, < > <= >= == !=, && || !, and  test ? a : b
+
+
+LAYERS
+
+    text       text x y w size font weight italic color align valign spacing lines
+               line_height fit glow glow_color glow_size shade stroke
+               align: left center right     valign: top middle bottom
+               fit = 1 shrinks long text to w, stroke draws hollow letters,
+               glow and shade are 0 to 1 and put light or shadow behind the words
+    rect       x y w h radius fill fill2 angle stroke stroke_color
+    glass      x y w h radius fill edge            frosted wallpaper behind it
+    circle     cx cy r fill stroke stroke_color
+    arc        cx cy r start sweep width color track value round
+    line       x1 y1 x2 y2 width color round
+    ray        cx cy angle r1 r2 width color round     clock hands, dial marks
+    bar        x y w h value color track radius
+    image      src x y w h radius                  src = "cover" is the album art
+    icon       name x y size color stroke style    style = "solid" fills it
+    path       d x y scale fill stroke stroke_color     SVG path data
+    lyrics     x y w h size line_height before after align font color dim glow glow_color
+    spectrum   x y w h bars gap color style        bars mirror hang wave radial
+    graph      x y w h source color fill width     source = "cpu" or "down"
+    hit        x y w h action                      an invisible button
+
+Every layer also takes:
+
+    show       draws only when true               show = "playing && hover > 0.5"
+    opacity    0 to 1
+    rotate     degrees, around the middle or pivot_x and pivot_y
+    clip       clip = ["0", "0", "w / 2", "h"]
+    repeat     draws the layer many times, i counts from 0
+    id         later layers can use name.x name.y name.w name.h name.x2 name.y2
+    action     what a click does, see below
+
+
+ACTIONS
+
+    play_pause  next  prev  seek  shuffle  repeat  volume  mute  open_player
+    open:https://example.com       also spotify: and ms-settings: links
+
+Skins cannot start programs or run commands. That keeps skins from strangers safe.
+Add  scroll = "volume"  under [skin] to change the volume with the mouse wheel.
+
+
+WHAT YOU CAN SHOW
+
+Time       hh mm ss ampm hour hour12 hour24 minute second seconds h24
+           weekday weekday_short weekday_index day month month_name month_short
+           month_start month_days year year_day year_days week day_fraction
+           minute_of_day time_words
+           {time:%H:%M} takes any strftime pattern
+Computer   cpu ram ram_used ram_total disk disk_free net_down net_up
+           net_down_text net_up_text uptime uptime_text battery charging
+           has_battery volume muted user
+Music      title artist album player playing has_media progress position duration
+           position_text duration_text remaining_text shuffle repeat_mode
+           lyric lyric_prev lyric_next has_lyrics level bass band(i, count)
+Weather    temp feels temp_hi temp_lo weather weather_icon humidity wind city
+           sunrise sunset sunrise_text sunset_text has_weather
+Widget     w h hover clock (seconds since start, for motion), and every option id
+
+cpu, ram, disk, battery, volume, progress and band() run from 0 to 1.
+
+
+FUNCTIONS
+
+Numbers    min max clamp(x, low, high) abs floor ceil round sqrt sin cos (degrees)
+           lerp(a, b, t) smooth(from, to, x) rnd(i) noise(x)
+Text       upper lower len char(text, i) cut(text, n) pad(n, 2) fix(n, digits)
+           pick(i, 'a|b|c') kanji(n) day_kanji(0)
+Colour     alpha(color, 0.5) mix(color, color, t)
+
+
+WHEN SOMETHING IS WRONG
+
+A skin with a mistake shows its name in red in the list. Open it to read what is
+wrong and in which layer. Icon names come from lucide.dev; a selection is included.

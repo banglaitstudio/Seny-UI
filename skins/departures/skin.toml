@@ -1,0 +1,95 @@
+[skin]
+name = "Departures"
+author = "Seny UI"
+group = "Clock"
+about = "Day, date and time on a station board"
+width = "44 + cols * 31 - 3"
+height = "40 + 3 * 50 - 6"
+fps = 1
+
+[[option]]
+id = "cols"
+label = "Columns"
+type = "number"
+default = 12
+min = 11
+max = 16
+step = 1
+[[option]]
+id = "letter"
+label = "Letters"
+type = "color"
+default = "#E6F4FF"
+[[option]]
+id = "lit"
+label = "Time row"
+type = "color"
+default = "#FFD37A"
+[[option]]
+id = "flap"
+label = "Flaps"
+type = "color"
+default = "#1B2430"
+[[option]]
+id = "board"
+label = "Board"
+type = "color"
+default = "#0A0E14F2"
+[[option]]
+id = "font"
+label = "Font"
+type = "font"
+default = "B612 Mono"
+[[option]]
+id = "line3"
+label = "Last row"
+type = "choice"
+default = "Time"
+choices = ["Time", "Time with seconds", "Weather", "Track"]
+
+[[layer]]
+type = "rect"
+w = "w"
+h = "h"
+radius = 14
+fill = "{board}"
+stroke = 1
+stroke_color = "#E6F4FF1F"
+[[layer]]
+type = "rect"
+repeat = "cols * 3"
+x = "22 + (i % cols) * 31"
+y = "20 + floor(i / cols) * 50"
+w = 28
+h = 44
+radius = 4
+fill = "=mix(flap, '#FFFFFF', 0.05)"
+[[layer]]
+type = "rect"
+repeat = "cols * 3"
+x = "22 + (i % cols) * 31"
+y = "42 + floor(i / cols) * 50"
+w = 28
+h = 22
+radius = 4
+fill = "{flap}"
+[[layer]]
+type = "text"
+repeat = "cols * 3"
+text = "{char(floor(i / cols) == 0 ? upper(weekday) : floor(i / cols) == 1 ? pad(day, 2) + ' ' + upper(month_short) + ' ' + year : line3 == 'Weather' ? upper(has_weather ? temp + '° ' + weather : 'NO WEATHER') : line3 == 'Track' ? upper(title) : pad(hour, 2) + ':' + mm + (line3 == 'Time' ? '' : ':' + ss) + (h24 ? '' : ' ' + ampm), i % cols)}"
+x = "36 + (i % cols) * 31"
+y = "42 + floor(i / cols) * 50"
+valign = "middle"
+align = "center"
+size = 30
+weight = 700
+font = "{font}"
+color = "=i >= cols * 2 ? lit : letter"
+[[layer]]
+type = "rect"
+repeat = "cols * 3"
+x = "22 + (i % cols) * 31"
+y = "41.5 + floor(i / cols) * 50"
+w = 28
+h = 1
+fill = "{board}"
